@@ -2,7 +2,7 @@ package com.example.examenequipo7.model;
 
 import java.time.Year;
 
-public abstract class Vehiculo {
+public abstract class Vehiculo implements Mantenible{
     private final String patente;
     private String marca;
     private String modelo;
@@ -103,5 +103,10 @@ public abstract class Vehiculo {
             throw new IllegalArgumentException("El propietario del vehículo es obligatorio.");
         }
         this.propietario = propietario;
+    }
+
+    @Override
+    public String obtenerResumenMantencion() {
+        return "Vehiculo " + patente + " (" + marca + " " + modelo + ") - Costo mantencion: $" + calcularCostoMantencion();
     }
 }
